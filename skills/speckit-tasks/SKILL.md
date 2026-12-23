@@ -1,5 +1,5 @@
 ---
-name: "speckit-enhanced-tasks"
+name: "speckit-tasks"
 description: "Generate an actionable, dependency-ordered tasks.md for the feature based on available design artifacts."
 compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
@@ -27,7 +27,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 - For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
   - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
   - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` 鈫?`/speckit-git-commit`.
+- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` 閳?`/speckit-git-commit`.
 - For each executable hook, output the following based on its `optional` flag:
   - **Optional hook** (`optional: true`):
     ```
@@ -106,9 +106,9 @@ Check if `.specify/extensions.yml` exists in the project root.
 - For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
   - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
   - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` 鈫?`/speckit-git-commit`.
+- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` 閳?`/speckit-git-commit`.
 - For each executable hook, output the following based on its `optional` flag:
-  - **Mandatory hook** (`optional: false`) 鈥?**You MUST emit `EXECUTE_COMMAND:` for each mandatory hook**:
+  - **Mandatory hook** (`optional: false`) 閳?**You MUST emit `EXECUTE_COMMAND:` for each mandatory hook**:
     ```
     ## Extension Hooks
 
@@ -188,14 +188,14 @@ Every task MUST strictly follow this format:
 
 **Examples**:
 
-- 鉁?CORRECT: `- [ ] T001 Create project structure per implementation plan`
-- 鉁?CORRECT: `- [ ] T005 [P] Implement authentication middleware in src/middleware/auth.py`
-- 鉁?CORRECT: `- [ ] T012 [P] [US1] Create User model in src/models/user.py`
-- 鉁?CORRECT: `- [ ] T014 [US1] Implement UserService in src/services/user_service.py`
-- 鉂?WRONG: `- [ ] Create User model` (missing ID and Story label)
-- 鉂?WRONG: `T001 [US1] Create model` (missing checkbox)
-- 鉂?WRONG: `- [ ] [US1] Create User model` (missing Task ID)
-- 鉂?WRONG: `- [ ] T001 [US1] Create model` (missing file path)
+- 閴?CORRECT: `- [ ] T001 Create project structure per implementation plan`
+- 閴?CORRECT: `- [ ] T005 [P] Implement authentication middleware in src/middleware/auth.py`
+- 閴?CORRECT: `- [ ] T012 [P] [US1] Create User model in src/models/user.py`
+- 閴?CORRECT: `- [ ] T014 [US1] Implement UserService in src/services/user_service.py`
+- 閴?WRONG: `- [ ] Create User model` (missing ID and Story label)
+- 閴?WRONG: `T001 [US1] Create model` (missing checkbox)
+- 閴?WRONG: `- [ ] [US1] Create User model` (missing Task ID)
+- 閴?WRONG: `- [ ] T001 [US1] Create model` (missing file path)
 
 ### Task Organization
 
@@ -209,13 +209,13 @@ Every task MUST strictly follow this format:
    - Mark story dependencies (most stories should be independent)
 
 2. **From Contracts**:
-   - Map each interface contract 鈫?to the user story it serves
-   - If tests requested: Each interface contract 鈫?contract test task [P] before implementation in that story's phase
+   - Map each interface contract 閳?to the user story it serves
+   - If tests requested: Each interface contract 閳?contract test task [P] before implementation in that story's phase
 
 3. **From Data Model**:
    - Map each entity to the user story(ies) that need it
    - If entity serves multiple stories: Put in earliest story or Setup phase
-   - Relationships 鈫?service layer tasks in appropriate story phase
+   - Relationships 閳?service layer tasks in appropriate story phase
    - data-model.md is the canonical source for field constraints (max/min length, nullable/required, enum values, validation rules), including constraints encoded in field types
    - Cite each constrained field explicitly using `data-model.md` and its exact `Entity.field` in the implementing task description; plain text or links are acceptable when both are unambiguous. A shared implementing task may cite multiple fields
    - Associate each cited field explicitly with its canonical definition. A field mention elsewhere in the task is not a citation merely because other fields in that task cite data-model.md

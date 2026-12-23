@@ -1,5 +1,5 @@
 ---
-name: "speckit-enhanced-converge"
+name: "speckit-converge"
 description: "Assess the current codebase against the feature's spec, plan, and tasks, then append any remaining unbuilt work as new tasks to tasks.md so implement can complete it."
 compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
@@ -28,7 +28,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 - For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
   - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
   - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` 鈫?`/speckit-git-commit`.
+- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` 閳?`/speckit-git-commit`.
 - For each executable hook, output the following based on its `optional` flag:
   - **Optional hook** (`optional: true`):
 
@@ -66,11 +66,11 @@ source of intent** (with the constitution as governing constraints), assess the 
 state of the code, determine which requirements, acceptance criteria, plan decisions, and
 existing tasks are unmet, incomplete, or only partially satisfied, and **append each piece
 of remaining work as a new, traceable task** at the bottom of `tasks.md` so that
-`/speckit-enhanced-implement` can complete it. This command MUST run only after
-`/speckit-enhanced-implement` has run on the current `tasks.md`, and after `/speckit-enhanced-tasks` has produced a complete `tasks.md`.
+`/speckit-implement` can complete it. This command MUST run only after
+`/speckit-implement` has run on the current `tasks.md`, and after `/speckit-tasks` has produced a complete `tasks.md`.
 
 This is **not** a diff tool and does **not** track changes. It assesses the present state
-of the code relative to the feature's artifacts 鈥?no git, no branch comparison, no history.
+of the code relative to the feature's artifacts 閳?no git, no branch comparison, no history.
 
 ## Operating Constraints
 
@@ -80,8 +80,8 @@ of the code relative to the feature's artifacts 鈥?no git, no branch comparison
 - modify `spec.md` or `plan.md` in any way;
 - rewrite, renumber, reorder, or delete any existing task (including tasks from a prior
   Convergence phase);
-- modify, create, or delete any application code 鈥?completing the appended tasks is the
-  job of `/speckit-enhanced-implement`.
+- modify, create, or delete any application code 閳?completing the appended tasks is the
+  job of `/speckit-implement`.
 
 When the codebase already satisfies everything, the command MUST leave `tasks.md`
 **byte-for-byte unchanged** (no empty Convergence header) and report a clean result.
@@ -102,8 +102,8 @@ Run `.specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireSpec -Req
 - TASKS = FEATURE_DIR/tasks.md
 - CONSTITUTION = `.specify/memory/constitution.md` (if present)
 If `spec.md`, `plan.md`, or `tasks.md` is missing, STOP with a clear, actionable message naming the
-prerequisite command to run (`/speckit-enhanced-specify` for a missing spec, `/speckit-enhanced-plan` for a missing plan,
-`/speckit-enhanced-tasks` for missing tasks). Do not produce partial output.
+prerequisite command to run (`/speckit-specify` for a missing spec, `/speckit-plan` for a missing plan,
+`/speckit-tasks` for missing tasks). Do not produce partial output.
 For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
 
 ### 2. Load Artifacts (Progressive Disclosure)
@@ -113,7 +113,7 @@ Load only the minimal necessary context from each artifact:
 **From spec.md:**
 
 - Functional Requirements (FR-###)
-- Success Criteria (SC-###) 鈥?include only items requiring buildable work; exclude
+- Success Criteria (SC-###) 閳?include only items requiring buildable work; exclude
   post-launch outcome metrics and business KPIs
 - User Stories and their Acceptance Scenarios
 - Edge Cases (if present)
@@ -150,7 +150,7 @@ Create an internal model (do not echo raw artifacts):
   impose buildable obligations.
 - **Code-scope map**: from the file paths named in `plan.md` and `tasks.md`, plus a keyword
   search for the concepts each requirement describes, derive the set of source files and
-  components in scope for assessment. Bound the assessment to these 鈥?do **not** infer
+  components in scope for assessment. Bound the assessment to these 閳?do **not** infer
   scope beyond what the artifacts define.
 
 ### 4. Assess the Codebase and Classify Findings
@@ -168,7 +168,7 @@ For each item in the intent inventory, inspect the current code in scope and pro
 - **`partial`**: the work exists but does not yet fully satisfy the requirement / acceptance criterion / plan decision.
 - **`contradicts`**: the code does something that conflicts with stated intent or a constitution MUST principle.
 - **`unrequested`**: the code contains work not called for by the spec, plan, or tasks
-  (surfaced for awareness 鈥?converge does **not** delete code, it only appends a task to
+  (surfaced for awareness 閳?converge does **not** delete code, it only appends a task to
   review/justify or remove it).
 - **Verification gap**: the implementation may exist, but the required checks/evidence are absent, failing, stale, or not recorded in execution-state.md. Treat this as `partial` and trace it to the relevant story/task/verification entry.
 
@@ -205,7 +205,7 @@ Before appending anything, output a compact, severity-graded summary (no file wr
 
 - Requirements / acceptance criteria checked
 - Plan decisions checked
-- Constitution principles checked (or "skipped 鈥?template")
+- Constitution principles checked (or "skipped 閳?template")
 - Findings by gap type (missing / partial / contradicts / unrequested)
 - Findings by severity
 
@@ -219,7 +219,7 @@ Append to the **end** of `tasks.md`, per the append contract:
    (highest existing phase + 1).
 2. Write a single new section header `## Phase N: Convergence`.
 3. Emit one checklist item per actionable finding, ordered CRITICAL/HIGH first, assigning
-   zero-padded IDs `T{M+1:03d}, T{M+2:03d}, 鈥:
+   zero-padded IDs `T{M+1:03d}, T{M+2:03d}, 閳ヮ泦:
 
    ```markdown
    - [ ] T042 <imperative description> per <source-ref> (<gap-type>)
@@ -233,18 +233,18 @@ Append to the **end** of `tasks.md`, per the append contract:
    Constitution-violation tasks MUST be emitted first and described as
    `CRITICAL`.
 4. Never reuse or renumber existing IDs. If a prior Convergence phase exists, add a new,
-   separately-numbered one below it 鈥?do not touch the old one.
+   separately-numbered one below it 閳?do not touch the old one.
 
 **If there are no actionable findings** (`converged` outcome):
 
-- Do **not** modify `tasks.md` at all 鈥?no empty phase header.
-- Report: **"鉁?Converged 鈥?the implementation satisfies the spec, plan, and tasks."**
+- Do **not** modify `tasks.md` at all 閳?no empty phase header.
+- Report: **"閴?Converged 閳?the implementation satisfies the spec, plan, and tasks."**
 - Include the summary counts of what was checked.
 
 ### 8. Provide Next Actions (Handoff)
 
 - On `tasks_appended`: state how many tasks were appended under which phase, and recommend
-  running `/speckit-enhanced-implement` to complete them; note that a follow-up converge
+  running `/speckit-implement` to complete them; note that a follow-up converge
   run will find fewer or no remaining items.
 - On `converged`: recommend proceeding to review / opening a PR. No further implement pass
   is needed for this feature's specified scope.
@@ -261,7 +261,7 @@ After producing the result, check if `.specify/extensions.yml` exists in the pro
   - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
 - Report the convergence outcome (`converged` or `tasks_appended`) in-session before listing
   any hooks, so users can decide whether to run optional follow-up commands.
-- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` 鈫?`/speckit-git-commit`.
+- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` 閳?`/speckit-git-commit`.
 - For each executable hook, output the following based on its `optional` flag:
   - **Optional hook** (`optional: true`):
 
